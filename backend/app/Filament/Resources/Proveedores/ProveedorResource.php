@@ -25,8 +25,8 @@ class ProveedorResource extends Resource
 
     protected static ?string $model = Proveedor::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Truck;
-    protected static string|UnitEnum|null $navigationGroup = 'Catálogos';
-    protected static ?int $navigationSort = 2;
+    protected static string|UnitEnum|null $navigationGroup = 'Directorio';
+    protected static ?int $navigationSort = 1;
     protected static ?string $modelLabel = 'proveedor';
     protected static ?string $pluralModelLabel = 'proveedores';
     protected static ?string $recordTitleAttribute = 'razon_social';

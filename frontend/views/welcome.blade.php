@@ -9,7 +9,7 @@
 <body>
 <main>
     <img src="{{ url('/frontend-assets/logo.svg') }}" alt="Logo" width="64" height="64">
-    <h1>Sistema de Inventario · Tienda de Televisores</h1>
+    <h1>KardexPro · Inventario de Tienda de Televisores</h1>
     <p>Control de existencias con valuación <strong>PEPS (FIFO)</strong>, Kardex y trazabilidad por lotes.</p>
     <ul>
         <li>Compras = lotes de ingreso</li>

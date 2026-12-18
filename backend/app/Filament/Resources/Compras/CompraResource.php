@@ -33,7 +33,6 @@ class CompraResource extends Resource
 {
     protected static ?string $model = Compra::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ShoppingCart;
-    protected static string|UnitEnum|null $navigationGroup = 'Operaciones';
     protected static ?int $navigationSort = 1;
     protected static ?string $modelLabel = 'compra';
     protected static ?string $pluralModelLabel = 'compras';

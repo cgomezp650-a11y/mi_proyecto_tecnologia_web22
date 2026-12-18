@@ -1,0 +1,29 @@
+/* Tema KardexPro para el panel Filament (verde, bordes planos). Servido en /frontend-assets/panel.css */
+:root {
+  --kx-bg: #f8faf6;
+  --kx-border: #bfc9c2;
+  --kx-primary: #0e5a42;
+  --kx-muted: #3f4944;
+}
+body.fi-body, .fi-body { background: var(--kx-bg); font-family: 'Reddit Sans', system-ui, sans-serif; }
+h1, h2, .fi-header-heading, .fi-section-header-heading, .fi-brand { font-family: 'Archivo', 'Reddit Sans', sans-serif; }
+
+/* Tarjetas planas con borde, como en el diseño */
+.fi-section, .fi-ta-ctn, .fi-wi-stats-overview-stat, .fi-ta {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--kx-border) !important;
+}
+.fi-topbar { border-bottom: 1px solid var(--kx-border); box-shadow: none; }
+.fi-header-heading { font-size: 1.5rem; letter-spacing: -.25px; }
+.fi-ta-header-cell, .fi-ta-header-cell-label { text-transform: none; color: var(--kx-muted); }
+.fi-ta-cell { font-variant-numeric: tabular-nums; }
+
+/* Widget de capas PEPS */
+.kx-muted { color: var(--kx-muted); font-size: .8rem; margin: .35rem 0; }
+.kx-capas { display: flex; flex-direction: column; gap: .5rem; margin: .75rem 0; }
+.kx-capa { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem .9rem;
+  border: 1px solid var(--kx-border); border-radius: 8px; background: #fff; }
+.kx-capa-next { background: #cae6d7; border-color: var(--kx-primary); }
+.kx-capa-num { text-align: right; font-variant-numeric: tabular-nums; }
+.kx-next { font-size: .8rem; color: var(--kx-primary); font-weight: 600; margin-bottom: .75rem; }

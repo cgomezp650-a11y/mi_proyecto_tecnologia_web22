@@ -89,7 +89,7 @@ class InventarioService
                 ]);
 
                 $this->kardex($item['id_producto'], $idUsuario, 'ENTRADA', $fecha, $item['cantidad'],
-                    $item['costo_unitario'], "Compra #{$compra->id_compra}");
+                    $item['costo_unitario'], "Compra #{$compra->id_compra} · " . $compra->proveedor()->value('razon_social'));
             }
 
             $compra->update(['total' => $total]);
@@ -134,7 +134,7 @@ class InventarioService
                 $costoUnit = bcdiv($costoTotal, (string) $item['cantidad'], 2);
 
                 $this->kardex($item['id_producto'], $idUsuario, 'SALIDA', $fecha, $item['cantidad'],
-                    $costoUnit, "Venta #{$venta->id_venta}");
+                    $costoUnit, "Venta #{$venta->id_venta} · " . $venta->cliente()->value('nombre'));
             }
 
             $venta->update(['total' => $total]);

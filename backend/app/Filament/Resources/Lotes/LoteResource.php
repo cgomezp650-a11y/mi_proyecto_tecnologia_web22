@@ -22,7 +22,7 @@ class LoteResource extends Resource
 {
     protected static ?string $model = DetalleCompra::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Squares2x2;
-    protected static string|UnitEnum|null $navigationGroup = 'Reportes';
+    protected static string|UnitEnum|null $navigationGroup = 'Inventario y PEPS';
     protected static ?int $navigationSort = 2;
     protected static ?string $modelLabel = 'lote';
     protected static ?string $pluralModelLabel = 'Lotes disponibles (PEPS)';

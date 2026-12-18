@@ -25,7 +25,7 @@ class ProductoResource extends Resource
 
     protected static ?string $model = Producto::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Tv;
-    protected static string|UnitEnum|null $navigationGroup = 'Catálogos';
+    protected static string|UnitEnum|null $navigationGroup = 'Inventario y PEPS';
     protected static ?int $navigationSort = 1;
     protected static ?string $modelLabel = 'producto';
     protected static ?string $pluralModelLabel = 'productos';

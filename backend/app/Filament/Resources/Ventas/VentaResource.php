@@ -33,7 +33,6 @@ class VentaResource extends Resource
 {
     protected static ?string $model = Venta::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Banknotes;
-    protected static string|UnitEnum|null $navigationGroup = 'Operaciones';
     protected static ?int $navigationSort = 2;
     protected static ?string $modelLabel = 'venta';
     protected static ?string $pluralModelLabel = 'ventas';

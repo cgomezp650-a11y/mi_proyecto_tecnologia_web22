@@ -13,6 +13,7 @@ Inventory system for a TV store using **PEPS (FIFO)** valuation. Stack fixed by 
 ```bash
 composer install && cp .env.example .env && php artisan key:generate
 php artisan migrate --seed          # needs an existing empty MySQL db `inventario_peps`
+php artisan db:seed --class=DemoSeeder   # datos de prueba (solo si no hay compras; migrate:fresh --seed --seeder=DemoSeeder para reiniciar)
 php artisan serve                   # panel: /admin  (seed users: admin/admin123, almacen/almacen123)
 php artisan test                    # SQLite in-memory (phpunit.xml)
 php artisan test --filter=test_consume_lotes_mas_antiguos_primero_y_calcula_costo
@@ -27,6 +28,8 @@ php artisan test tests/Feature/PepsTest.php
 - **Auth uses the Spanish schema**, not Laravel's `users`: model `Usuario` (`usuarios`, pk `id_usuario`, login field `usuario`, roles `ADMINISTRADOR`/`ALMACENERO`), registered in `config/auth.php`; custom `App\Filament\Auth\Login` logs in by `usuario` and only active users. Role gating: trait `Filament\Concerns\SoloAdministrador` (create/edit admin-only, no deletes — use `estado`); `UsuarioResource` is admin-only; anular is admin-only.
 - All models set `$timestamps = false` and custom primary keys/table names (`proveedores`, `detalle_venta_peps`, …); CHECK constraints are added only on MySQL/MariaDB in the migration.
 - Compra/Venta resources are hand-written (Create/List/View, no Edit); Proveedor/Cliente/Producto/Usuario are "Manage" (modal) resources; Kardex and Lotes are read-only.
+
+- **UI** replicates the `KardexPro` mockup: green theme, top navigation, dashboard (`Pages/Dashboard` + `Widgets/*`). Panel CSS lives in `frontend/assets/panel.css`, injected via a render hook; the PEPS-layers widget view is `frontend/views/filament/widgets/capas-peps.blade.php`. Filament closures inject by parameter *name* — name query params `$query`, not `$q`.
 
 ## Notes
 - Manual stock adjustments (`AJUSTE_ENTRADA`/`AJUSTE_SALIDA` by physical count) have no UI yet.

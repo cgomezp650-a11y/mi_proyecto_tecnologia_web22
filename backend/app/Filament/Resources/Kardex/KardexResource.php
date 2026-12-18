@@ -22,8 +22,8 @@ class KardexResource extends Resource
 {
     protected static ?string $model = MovimientoInventario::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocumentList;
-    protected static string|UnitEnum|null $navigationGroup = 'Reportes';
-    protected static ?int $navigationSort = 1;
+    protected static string|UnitEnum|null $navigationGroup = 'Inventario y PEPS';
+    protected static ?int $navigationSort = 3;
     protected static ?string $modelLabel = 'movimiento';
     protected static ?string $pluralModelLabel = 'Kardex';
     protected static ?string $slug = 'kardex';
@@ -36,6 +36,7 @@ class KardexResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn (Builder $query) => $query->conSaldo())
             ->defaultSort('fecha_movimiento', 'desc')
             ->columns([
                 TextColumn::make('fecha_movimiento')->label('Fecha')->dateTime('d/m/Y H:i')->sortable(),
@@ -44,6 +45,8 @@ class KardexResource extends Resource
                     ->color(fn ($state) => in_array($state, MovimientoInventario::ENTRADAS, true) ? 'success' : 'warning'),
                 TextColumn::make('cantidad')->sortable(),
                 TextColumn::make('costo_unitario')->label('Costo unit.')->formatStateUsing(fn ($state) => 'Bs ' . number_format((float) $state, 2)),
+                TextColumn::make('valor_total')->label('Valor total')->formatStateUsing(fn ($state) => 'Bs ' . number_format((float) $state, 2)),
+                TextColumn::make('saldo')->label('Saldo')->badge()->color('gray'),
                 TextColumn::make('observacion')->label('Observación')->wrap(),
                 TextColumn::make('usuario.nombre')->label('Usuario'),
             ])

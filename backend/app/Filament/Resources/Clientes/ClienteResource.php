@@ -25,8 +25,8 @@ class ClienteResource extends Resource
 
     protected static ?string $model = Cliente::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Users;
-    protected static string|UnitEnum|null $navigationGroup = 'Catálogos';
-    protected static ?int $navigationSort = 3;
+    protected static string|UnitEnum|null $navigationGroup = 'Directorio';
+    protected static ?int $navigationSort = 2;
     protected static ?string $modelLabel = 'cliente';
     protected static ?string $pluralModelLabel = 'clientes';
     protected static ?string $recordTitleAttribute = 'nombre';
