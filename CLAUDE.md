@@ -14,6 +14,7 @@ Inventory system for a TV store using **PEPS (FIFO)** valuation. Stack fixed by 
 composer install && cp .env.example .env && php artisan key:generate
 php artisan migrate --seed          # needs an existing empty MySQL db `inventario_peps`
 php artisan db:seed --class=DemoSeeder   # datos de prueba (solo si no hay compras; migrate:fresh --seed --seeder=DemoSeeder para reiniciar)
+php artisan db:seed --class=InventarioTelevisoresSeeder   # inventario real: 15 TV desde database/data/inventario_televisores.json (de un .xlsx), 1 lote c/u
 php artisan serve                   # panel: /admin  (seed users: admin/admin123, almacen/almacen123)
 php artisan test                    # SQLite in-memory (phpunit.xml)
 php artisan test --filter=test_consume_lotes_mas_antiguos_primero_y_calcula_costo
