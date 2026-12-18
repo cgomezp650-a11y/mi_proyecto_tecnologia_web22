@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Filament\Resources\Compras\Pages\CreateCompra;
 use App\Filament\Resources\Compras\Pages\ListCompras;
-use App\Filament\Resources\Kardex\Pages\ListKardex;
+use App\Filament\Pages\KardexPeps;
 use App\Filament\Resources\Lotes\Pages\ListLotes;
 use App\Filament\Resources\Productos\Pages\ManageProductos;
 use App\Filament\Resources\Ventas\Pages\CreateVenta;
@@ -55,7 +55,7 @@ class PanelTest extends TestCase
         Livewire::test(CreateVenta::class)
             ->fillForm([
                 'id_cliente' => $cli->id_cliente,
-                'items' => [['id_producto' => $prod->id_producto, 'cantidad' => 4, 'precio_unitario' => 700]],
+                'items' => [['id_producto' => $prod->id_producto, 'cantidad' => 4]],
             ])->call('create')->assertHasNoFormErrors();
 
         $this->assertSame('6.00', $prod->stock_actual);
@@ -68,7 +68,7 @@ class PanelTest extends TestCase
         Livewire::test(ListCompras::class)->assertOk();
         Livewire::test(ListVentas::class)->assertOk();
         Livewire::test(ViewVenta::class, ['record' => Venta::first()->getKey()])->assertOk();
-        Livewire::test(ListKardex::class)->assertOk()->assertCountTableRecords(2);
+        Livewire::test(KardexPeps::class)->set('productoId', $prod->id_producto)->assertOk()->assertSee('Compra #1')->assertSee('Venta #1');
         Livewire::test(ListLotes::class)->assertOk()->assertCountTableRecords(1);
         Livewire::test(ManageProductos::class)->assertOk();
     }
@@ -79,7 +79,7 @@ class PanelTest extends TestCase
         Livewire::test(CreateVenta::class)
             ->fillForm([
                 'id_cliente' => Cliente::first()->id_cliente,
-                'items' => [['id_producto' => $prod->id_producto, 'cantidad' => 1, 'precio_unitario' => 700]],
+                'items' => [['id_producto' => $prod->id_producto, 'cantidad' => 1]],
             ])->call('create');
 
         $this->assertDatabaseCount('ventas', 0);

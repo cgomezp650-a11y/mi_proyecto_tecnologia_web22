@@ -25,7 +25,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(\App\Filament\Auth\Login::class)
-            ->brandName('KardexPro')
+            ->brandName('Sistema Inventario de Ventas Mi Roca')
             ->topNavigation()
             ->maxContentWidth('7xl')
             ->font('Reddit Sans')

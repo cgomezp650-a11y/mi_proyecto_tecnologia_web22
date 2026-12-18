@@ -41,11 +41,11 @@ class PepsTest extends TestCase
         ], $this->user->id_usuario);
     }
 
-    private function venta($cant, $precio = 900)
+    private function venta($cant)
     {
         return $this->svc->registrarVenta([
             'id_cliente' => $this->cli->id_cliente,
-            'items' => [['id_producto' => $this->tv->id_producto, 'cantidad' => $cant, 'precio_unitario' => $precio]],
+            'items' => [['id_producto' => $this->tv->id_producto, 'cantidad' => $cant]],
         ], $this->user->id_usuario);
     }
 
@@ -63,7 +63,8 @@ class PepsTest extends TestCase
         $this->assertEquals(2, $consumos[1]->cantidad_consumida);
         $this->assertEquals(600, $consumos[1]->costo_unitario);
         $this->assertEquals(2500 + 1200, $consumos->sum('subtotal_costo'));
-        $this->assertEquals('6300.00', $venta->total);
+        $this->assertEquals('3700.00', $venta->total); // sin precio: se valora al costo de los lotes (5×500 + 2×600)
+        $this->assertEquals('528.57', $venta->detalles->first()->precio_unitario);
         $this->assertEquals('3.00', $this->svc->stockDisponible($this->tv->id_producto));
     }
 

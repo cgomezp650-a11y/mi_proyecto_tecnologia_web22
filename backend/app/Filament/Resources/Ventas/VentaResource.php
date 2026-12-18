@@ -65,11 +65,20 @@ class VentaResource extends Resource
                     Select::make('id_producto')->label('Producto')->live()
                         ->options(fn () => Producto::where('estado', true)->orderBy('nombre')->pluck('nombre', 'id_producto'))
                         ->searchable()->required()
-                        ->helperText(fn ($get) => $get('id_producto') ? 'Stock disponible: ' . app(InventarioService::class)->stockDisponible((int) $get('id_producto')) : null),
+                        ->helperText(fn ($get) => $get('id_producto') ? static::pista((int) $get('id_producto')) : null),
                     TextInput::make('cantidad')->numeric()->minValue(0.01)->required(),
-                    TextInput::make('precio_unitario')->label('Precio unitario')->numeric()->minValue(0)->prefix('Bs')->required(),
-                ])->columns(3),
+                ])->columns(2),
         ]);
+    }
+
+    /** Stock y costo del lote que saldría primero (PEPS). */
+    private static function pista(int $idProducto): string
+    {
+        $svc = app(InventarioService::class);
+        $lote = $svc->lotesDisponibles($idProducto)->first();
+
+        return 'Stock disponible: ' . $svc->stockDisponible($idProducto)
+            . ($lote ? ' · Próximo lote a Bs ' . number_format((float) $lote->costo_unitario, 2) . ' c/u' : '');
     }
 
     public static function infolist(Schema $schema): Schema
@@ -84,7 +93,7 @@ class VentaResource extends Resource
             RepeatableEntry::make('detalles')->label('Detalle')->columnSpanFull()->schema([
                 TextEntry::make('producto.nombre')->label('Producto'),
                 TextEntry::make('cantidad'),
-                TextEntry::make('precio_unitario')->label('Precio unitario')->formatStateUsing(fn ($state) => 'Bs ' . number_format((float) $state, 2)),
+                TextEntry::make('precio_unitario')->label('Valor unit. (PEPS)')->formatStateUsing(fn ($state) => 'Bs ' . number_format((float) $state, 2)),
                 TextEntry::make('subtotal')->formatStateUsing(fn ($state) => 'Bs ' . number_format((float) $state, 2)),
             ])->columns(4),
             RepeatableEntry::make('consumos')->label('Lotes consumidos (PEPS)')->columnSpanFull()->table([

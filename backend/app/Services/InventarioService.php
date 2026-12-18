@@ -100,12 +100,14 @@ class InventarioService
 
     /**
      * Registra la venta y consume los lotes más antiguos primero.
+     * No recibe precio: cada unidad se valora al costo unitario registrado en su lote
+     * (PEPS), por lo que `precio_unitario` queda como el costo promedio de lo consumido.
      *
-     * @param array{id_cliente:int,fecha_venta?:mixed,numero_documento?:?string,items:array<int,array{id_producto:int,cantidad:numeric,precio_unitario:numeric}>} $datos
+     * @param array{id_cliente:int,fecha_venta?:mixed,numero_documento?:?string,items:array<int,array{id_producto:int,cantidad:numeric}>} $datos
      */
     public function registrarVenta(array $datos, int $idUsuario): Venta
     {
-        $this->validarItems($datos['items'] ?? [], 'precio_unitario');
+        $this->validarItems($datos['items'] ?? [], null);
 
         return DB::transaction(function () use ($datos, $idUsuario) {
             $fecha = $datos['fecha_venta'] ?? now();
@@ -120,18 +122,17 @@ class InventarioService
 
             $total = '0';
             foreach ($datos['items'] as $item) {
-                $subtotal = bcmul((string) $item['cantidad'], (string) $item['precio_unitario'], 2);
-                $total = bcadd($total, $subtotal, 2);
-
                 $detalle = $venta->detalles()->create([
                     'id_producto' => $item['id_producto'],
                     'cantidad' => $item['cantidad'],
-                    'precio_unitario' => $item['precio_unitario'],
-                    'subtotal' => $subtotal,
+                    'precio_unitario' => 0,
+                    'subtotal' => 0,
                 ]);
 
                 $costoTotal = $this->consumirLotes($detalle, (string) $item['cantidad']);
                 $costoUnit = bcdiv($costoTotal, (string) $item['cantidad'], 2);
+                $detalle->update(['precio_unitario' => $costoUnit, 'subtotal' => $costoTotal]);
+                $total = bcadd($total, $costoTotal, 2);
 
                 $this->kardex($item['id_producto'], $idUsuario, 'SALIDA', $fecha, $item['cantidad'],
                     $costoUnit, "Venta #{$venta->id_venta} · " . $venta->cliente()->value('nombre'));
@@ -240,7 +241,7 @@ class InventarioService
         ]);
     }
 
-    private function validarItems(array $items, string $campoValor): void
+    private function validarItems(array $items, ?string $campoValor): void
     {
         if ($items === []) {
             throw new InventarioException('Debe incluir al menos un producto.');
@@ -249,7 +250,7 @@ class InventarioService
             if (! is_numeric($i['cantidad'] ?? null) || (float) $i['cantidad'] <= 0) {
                 throw new InventarioException('La cantidad debe ser mayor a 0.');
             }
-            if (! is_numeric($i[$campoValor] ?? null) || (float) $i[$campoValor] < 0) {
+            if ($campoValor !== null && (! is_numeric($i[$campoValor] ?? null) || (float) $i[$campoValor] < 0)) {
                 throw new InventarioException('El costo/precio no puede ser negativo.');
             }
         }

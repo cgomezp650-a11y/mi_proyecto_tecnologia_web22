@@ -1,4 +1,4 @@
-/* Tema KardexPro para el panel Filament (verde, bordes planos). Servido en /frontend-assets/panel.css */
+/* Tema Mi Roca para el panel Filament (verde, bordes planos). Servido en /frontend-assets/panel.css */
 :root {
   --kx-bg: #f8faf6;
   --kx-border: #bfc9c2;
@@ -27,3 +27,17 @@ h1, h2, .fi-header-heading, .fi-section-header-heading, .fi-brand { font-family:
 .kx-capa-next { background: #cae6d7; border-color: var(--kx-primary); }
 .kx-capa-num { text-align: right; font-variant-numeric: tabular-nums; }
 .kx-next { font-size: .8rem; color: var(--kx-primary); font-weight: 600; margin-bottom: .75rem; }
+
+/* Kardex PEPS (formato contable) */
+.kx-filtros { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .75rem; }
+.kx-kardex-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid #5a3600; }
+.kx-kardex { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .82rem; color: #fff; background: #7b4a00; }
+.kx-kardex th, .kx-kardex td { border: 1px solid #a8742a; padding: .3rem .55rem; text-align: right; white-space: nowrap; }
+.kx-kardex thead th { background: #7b4a00; text-align: center; font-weight: 700; letter-spacing: .3px; }
+.kx-kardex thead tr:first-child th { font-size: .95rem; }
+.kx-kardex thead th.kx-h-peps { background: #8ea9f5; color: #fff; }
+.kx-kardex td.kx-fecha, .kx-kardex td.kx-concepto { text-align: left; }
+.kx-kardex td.kx-val { background: #4f6228; }
+.kx-kardex td.kx-total { font-weight: 700; }
+.kx-kardex tr.kx-final td { background: #4a2c00; font-weight: 700; border-top: 2px solid #fff; }
+.kx-kardex td.kx-vacio { text-align: center; padding: 1.5rem; }

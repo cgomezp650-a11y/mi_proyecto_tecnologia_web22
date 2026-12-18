@@ -37,11 +37,6 @@ class ResumenStatsWidget extends StatsOverviewWidget
         $ventas = Venta::where('estado', 'REGISTRADA')->where('fecha_venta', '>=', $desde);
 
         $totalVentas = (float) (clone $ventas)->sum('total');
-        $costoVentas = (float) DB::table('detalle_venta_peps as p')
-            ->join('detalle_ventas as dv', 'dv.id_detalle_venta', '=', 'p.id_detalle_venta')
-            ->join('ventas as v', 'v.id_venta', '=', 'dv.id_venta')
-            ->where('v.estado', 'REGISTRADA')->where('v.fecha_venta', '>=', $desde)->sum('p.subtotal_costo');
-        $margen = $totalVentas > 0 ? ($totalVentas - $costoVentas) / $totalVentas * 100 : 0;
 
         $alertas = Producto::bajoStockMinimo()->count();
 
@@ -53,7 +48,7 @@ class ResumenStatsWidget extends StatsOverviewWidget
                 ->description((clone $compras)->count() . ' órdenes · ' . (clone $compras)->distinct()->count('id_proveedor') . ' proveedores')
                 ->icon(Heroicon::ArrowTrendingUp),
             Stat::make('Ventas del mes', self::bs($totalVentas))
-                ->description($ventas->count() . ' comprobantes · Margen ' . number_format($margen, 1, ',', '.') . '%')
+                ->description($ventas->count() . ' comprobantes · a costo PEPS')
                 ->icon(Heroicon::Banknotes),
             Stat::make('Alertas de stock', $alertas . ' ' . ($alertas === 1 ? 'producto' : 'productos'))
                 ->description('Por debajo del mínimo operativo')

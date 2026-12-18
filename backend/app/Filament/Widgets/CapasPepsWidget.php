@@ -2,7 +2,7 @@
 
 namespace App\Filament\Widgets;
 
-use App\Filament\Resources\Kardex\KardexResource;
+use App\Filament\Pages\KardexPeps;
 use App\Models\MovimientoInventario;
 use App\Models\Producto;
 use App\Services\InventarioService;
@@ -33,8 +33,8 @@ class CapasPepsWidget extends Widget
             'lotes' => $producto ? $svc->lotesDisponibles($producto->id_producto) : collect(),
             'stock' => $producto ? $svc->stockDisponible($producto->id_producto) : '0.00',
             'kardexUrl' => $producto
-                ? KardexResource::getUrl('index', ['filters' => ['id_producto' => ['value' => $producto->id_producto]]])
-                : KardexResource::getUrl('index'),
+                ? KardexPeps::getUrl(['producto' => $producto->id_producto])
+                : KardexPeps::getUrl(),
         ];
     }
 }

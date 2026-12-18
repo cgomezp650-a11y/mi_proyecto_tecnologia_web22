@@ -1,4 +1,6 @@
-# Sistema de Inventario PEPS · Tienda de Televisores
+# Sistema Inventario de Ventas Mi Roca
+
+Inventario PEPS para una tienda de televisores.
 
 Sistema web de control de inventarios con valuación **PEPS (FIFO)**, Kardex y trazabilidad por lotes.
 Base de datos `inventario_peps` según la *Guía de Base de Datos* (10 tablas, ENUM, CHECK, UNIQUE e índices).
@@ -29,6 +31,7 @@ Usuarios iniciales (cámbielos): `admin / admin123` (ADMINISTRADOR) y `almacen /
 
 ## Cómo funciona PEPS
 - Cada fila de `detalle_compras` es un **lote**. Saldo del lote = cantidad − consumos en ventas `REGISTRADA`.
+- Las ventas **no piden precio**: cada unidad se valora al costo del lote que consume (PEPS).
 - Una venta consume los lotes con saldo ordenados por `fecha_compra ASC`, guardando cada consumo y su `subtotal_costo` en `detalle_venta_peps`.
 - Toda compra/venta/anulación corre en una transacción y escribe el Kardex (`movimientos_inventario`).
 - **Anular venta:** sus consumos dejan de contar (los lotes recuperan saldo) y se registra una `DEVOLUCION`. **Anular compra:** solo si ningún lote fue vendido; registra `AJUSTE_SALIDA`. El historial nunca se borra.

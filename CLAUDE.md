@@ -29,7 +29,10 @@ php artisan test tests/Feature/PepsTest.php
 - All models set `$timestamps = false` and custom primary keys/table names (`proveedores`, `detalle_venta_peps`, …); CHECK constraints are added only on MySQL/MariaDB in the migration.
 - Compra/Venta resources are hand-written (Create/List/View, no Edit); Proveedor/Cliente/Producto/Usuario are "Manage" (modal) resources; Kardex and Lotes are read-only.
 
-- **UI** replicates the `KardexPro` mockup: green theme, top navigation, dashboard (`Pages/Dashboard` + `Widgets/*`). Panel CSS lives in `frontend/assets/panel.css`, injected via a render hook; the PEPS-layers widget view is `frontend/views/filament/widgets/capas-peps.blade.php`. Filament closures inject by parameter *name* — name query params `$query`, not `$q`.
+- **UI** replicates a mockup (product name: Sistema Inventario de Ventas Mi Roca): green theme, top navigation, dashboard (`Pages/Dashboard` + `Widgets/*`). Panel CSS lives in `frontend/assets/panel.css`, injected via a render hook; the PEPS-layers widget view is `frontend/views/filament/widgets/capas-peps.blade.php`. Filament closures inject by parameter *name* — name query params `$query`, not `$q`.
+
+- **Sales have no price input.** `registrarVenta` values every unit at the `costo_unitario` of the lot it consumes (Bolivian PEPS); `detalle_ventas.precio_unitario` stores the average cost of the consumed lots and the sale `total` is the PEPS cost. Don't reintroduce a price field.
+- **Kardex page** (`Pages/KardexPeps` + `Services/KardexPepsService`) rebuilds the Entradas | Salidas (per lot) | Saldos layout from compras/ventas REGISTRADAS and `detalle_venta_peps`, not from `movimientos_inventario` (which remains the audit log shown in the dashboard). `KardexPepsTest` reproduces the reference example (note: the reference image has a typo, 240×29 = 6.960).
 
 ## Notes
 - Manual stock adjustments (`AJUSTE_ENTRADA`/`AJUSTE_SALIDA` by physical count) have no UI yet.

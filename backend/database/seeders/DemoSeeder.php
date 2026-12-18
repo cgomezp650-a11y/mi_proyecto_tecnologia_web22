@@ -77,7 +77,7 @@ class DemoSeeder extends Seeder
             } else {
                 $ultVenta = $svc->registrarVenta([
                     'id_cliente' => $cli[$parte], 'fecha_venta' => $fecha, 'numero_documento' => $doc,
-                    'items' => array_map(fn ($i) => ['id_producto' => $p[$i[0]], 'cantidad' => $i[1], 'precio_unitario' => $i[2]], $items),
+                    'items' => array_map(fn ($i) => ['id_producto' => $p[$i[0]], 'cantidad' => $i[1]], $items),
                 ], $user);
             }
         }
