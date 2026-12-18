@@ -41,14 +41,13 @@ class LoteResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q
+            ->modifyQueryUsing(fn (Builder $query) => $query
                 ->select('detalle_compras.*')
                 ->selectRaw(self::saldoSql() . ' AS saldo')
                 ->join('compras', 'compras.id_compra', '=', 'detalle_compras.id_compra')
                 ->where('compras.estado', 'REGISTRADA')
                 ->addSelect('compras.fecha_compra')
                 ->orderBy('compras.fecha_compra')->orderBy('detalle_compras.id_detalle_compra'))
-            ->defaultKeySort(false)
             ->columns([
                 TextColumn::make('id_detalle_compra')->label('Lote'),
                 TextColumn::make('producto.nombre')->label('Producto')->searchable(),
@@ -62,9 +61,9 @@ class LoteResource extends Resource
                     ->options(fn () => Producto::orderBy('nombre')->pluck('nombre', 'id_producto')),
                 TernaryFilter::make('con_saldo')->label('Con saldo')->default(true)
                     ->queries(
-                        true: fn (Builder $q) => $q->whereRaw(self::saldoSql() . ' > 0'),
-                        false: fn (Builder $q) => $q->whereRaw(self::saldoSql() . ' <= 0'),
-                        blank: fn (Builder $q) => $q,
+                        true: fn (Builder $query) => $query->whereRaw(self::saldoSql() . ' > 0'),
+                        false: fn (Builder $query) => $query->whereRaw(self::saldoSql() . ' <= 0'),
+                        blank: fn (Builder $query) => $query,
                     ),
             ]);
     }

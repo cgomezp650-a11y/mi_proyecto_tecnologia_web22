@@ -57,7 +57,7 @@ class KardexResource extends Resource
                 Filter::make('rango')->schema([
                     DatePicker::make('desde'),
                     DatePicker::make('hasta'),
-                ])->query(fn (Builder $q, array $data) => $q
+                ])->query(fn (Builder $query, array $data) => $query
                     ->when($data['desde'] ?? null, fn ($q, $d) => $q->whereDate('fecha_movimiento', '>=', $d))
                     ->when($data['hasta'] ?? null, fn ($q, $d) => $q->whereDate('fecha_movimiento', '<=', $d))),
             ]);
