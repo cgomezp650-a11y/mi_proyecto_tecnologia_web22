@@ -25,3 +25,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Assets generados por Filament (php artisan filament:assets)
+/public/css/
+/public/js/
+/public/fonts/
